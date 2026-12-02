@@ -1,0 +1,57 @@
+UPDATE GUIDE
+
+repositories:
+- source branch: private gitrepo (py source code and history)
+- main branch: public gitrepo containing dist/, README.md and .gitignore
+
+ALWAYS develop code on source, NEVER merge source into public main!
+
+PRIVATE CODE UPDATES:
+
+git switch source
+git status
+git add .
+git commit -m "COMMIT TEXT"
+git push private source
+
+WHEN PUBLISHING A NEW .EXE:
+
+git switch source
+py -m PyInstaller --clean --onefile --windowed --icon="logo_rl.ico" --add-data "logo_rl.ico;." --name="Rēscula Latīna [VERSION]" main.py
+git add .
+git commit -m "build: create new executable"
+git push private source
+git switch main
+git restore --source=source -- dist/
+git add dist/
+git commit -m "release: publish new version"
+git push origin main
+git switch source
+
+RESTORING AN EARLIER CODE VERSION:
+
+git log --oneline
+[find the hash of the version you want]
+git restore --source=[HASH] -- main.py
+git add main.py
+git commit -m "COMMIT TEXT"
+git push private source
+
+IMPORTANT RULES:
+
+1. always develop on source
+2. always push source checkpoints to private
+3. only publish dist/ to public main
+4. never merge source into main
+5. check git status before committing
+6. never commit passwords, api keys or credentials
+7. make sure changes are committed before switching branches
+
+COMMIT TYPES:
+
+feat: added new feature
+fix: fix a bug
+docs: updated documentation
+refactor: improved existing code
+chore: general maintenance
+release: new version made (exe)
